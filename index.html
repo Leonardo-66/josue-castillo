@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto de Vida Personal | Josue Castillo - God of War Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'cinzel': ['Cinzel', 'serif'],
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'gow-dark': '#050810',
+                        'gow-blue': '#1e3a5f',
+                        'gow-orange': '#ff6b35',
+                        'gow-red': '#8b0000',
+                        'gow-ice': '#4a90e2',
+                        'gow-fire': '#ff4500',
+                        'gow-gold': '#c9a961',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'shake': 'shake 0.5s ease-in-out',
+                        'fade-in-up': 'fadeInUp 1s ease-out forwards',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 20px rgba(74, 144, 226, 0.5)' },
+                            '100%': { boxShadow: '0 0 40px rgba(74, 144, 226, 0.8), 0 0 60px rgba(255, 107, 53, 0.4)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        shake: {
+                            '0%, 100%': { transform: 'translateX(0)' },
+                            '25%': { transform: 'translateX(-5px)' },
+                            '75%': { transform: 'translateX(5px)' },
+                        },
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #050810 0%, #0a0e1a 50%, #1a1f3a 100%);
+            overflow-x: hidden;
+        }
+        
+        .rune-border {
+            border: 2px solid rgba(201, 169, 97, 0.3);
+            box-shadow: 0 0 20px rgba(201, 169, 97, 0.1), inset 0 0 20px rgba(201, 169, 97, 0.05);
+        }
+        
+        .fire-glow {
+            box-shadow: 0 0 30px rgba(255, 107, 53, 0.6), 0 0 60px rgba(255, 69, 0, 0.3);
+        }
+        
+        .ice-glow {
+            box-shadow: 0 0 30px rgba(74, 144, 226, 0.6), 0 0 60px rgba(74, 144, 226, 0.3);
+        }
+        
+        .text-gradient-fire {
+            background: linear-gradient(135deg, #ff6b35 0%, #ff4500 50%, #8b0000 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .text-gradient-ice {
+            background: linear-gradient(135deg, #4a90e2 0%, #1e3a5f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .text-gradient-gold {
+            background: linear-gradient(135deg, #c9a961 0%, #f4e5c2 50%, #c9a961 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0;
+        }
+        
+        .hero-bg {
+            background: radial-gradient(ellipse at center, rgba(30, 58, 95, 0.4) 0%, rgba(5, 8, 16, 0.9) 70%);
+        }
+        
+        .section-card {
+            background: linear-gradient(135deg, rgba(10, 14, 26, 0.9) 0%, rgba(26, 31, 58, 0.8) 100%);
+            backdrop-filter: blur(10px);
+        }
+        
+        .omega-symbol {
+            filter: drop-shadow(0 0 30px rgba(74, 144, 226, 0.8));
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #ff6b35, #4a90e2);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #050810;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #ff6b35, #4a90e2);
+            border-radius: 5px;
+        }
+        
+        .quote-block {
+            border-left: 4px solid;
+            border-image: linear-gradient(180deg, #ff6b35, #4a90e2) 1;
+        }
+    </style>
+</head>
+<body class="font-inter text-gray-100">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-gow-dark/90 backdrop-blur-md border-b border-gow-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gow-orange to-gow-red flex items-center justify-center fire-glow">
+                        <span class="font-cinzel font-bold text-gow-gold">Ω</span>
+                    </div>
+                    <span class="font-cinzel font-bold text-xl text-gow-gold">VIP | Josue Castillo</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="nav-link font-cinzel text-sm text-gray-300 hover:text-gow-gold transition">Inicio</a>
+                    <a href="#vision" class="nav-link font-cinzel text-sm text-gray-300 hover:text-gow-gold transition">Visión</a>
+                    <a href="#mision" class="nav-link font-cinzel text-sm text-gray-300 hover:text-gow-gold transition">Misión</a>
+                    <a href="#metas" class="nav-link font-cinzel text-sm text-gray-300 hover:text-gow-gold transition">Metas</a>
+                    <a href="#productividad" class="nav-link font-cinzel text-sm text-gray-300 hover:text-gow-gold transition">Productividad</a>
+                    <a href="#liderazgo" class="nav-link font-cinzel text-sm text-gray-300 hover:text-gow-gold transition">Liderazgo</a>
+                    <a href="#dominio" class="nav-link font-cinzel text-sm text-gray-300 hover:text-gow-gold transition">Dominio</a>
+                    <a href="#vida-dinamica" class="nav-link font-cinzel text-sm text-gray-300 hover:text-gow-gold transition">Vida Dinámica</a>
+                    <a href="#moralidad" class="nav-link font-cinzel text-sm text-gray-300 hover:text-gow-gold transition">Moralidad</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative min-h-screen flex items-center justify-center hero-bg overflow-hidden pt-16">
+        <!-- Animated Background Elements -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-gow-orange/20 rounded-full blur-3xl animate-pulse-slow"></div>
+            <div class="absolute bottom-20 right-10 w-96 h-96 bg-gow-ice/20 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 2s;"></div>
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gow-blue/10 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 4s;"></div>
+        </div>
+
+        <!-- Floating Particles -->
+        <div id="particles" class="absolute inset-0"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Omega Symbol -->
+            <div class="mb-8 animate-float">
+                <div class="inline-block p-8 rounded-full rune-border ice-glow">
+                    <svg class="w-32 h-32 omega-symbol" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M50 15 C30 15 15 30 15 50 C15 70 30 85 50 85 C70 85 85 70 85 50 C85 30 70 15 50 15 Z M50 20 C67 20 80 33 80 50 C80 67 67 80 50 80 C33 80 20 67 20 50 C20 33 33 20 50 20 Z" fill="url(#omegaGradient)"/>
+                        <path d="M35 55 L50 70 L65 55" stroke="url(#omegaGradient)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M50 30 L50 70" stroke="url(#omegaGradient)" stroke-width="4" stroke-linecap="round"/>
+                        <defs>
+                            <linearGradient id="omegaGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#4a90e2;stop-opacity:1" />
+                                <stop offset="50%" style="stop-color:#c9a961;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#ff6b35;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+
+            <h1 class="font-cinzel text-5xl md:text-7xl font-black mb-6 animate-fade-in-up">
+                <span class="text-gradient-gold">PROYECTO DE VIDA</span>
+                <br>
+                <span class="text-3xl md:text-5xl text-gradient-ice">PERSONAL</span>
+            </h1>
+
+            <div class="w-32 h-1 bg-gradient-to-r from-gow-orange via-gow-gold to-gow-ice mx-auto mb-8 rounded-full"></div>
+
+            <p class="font-cinzel text-xl md:text-2xl text-gray-300 mb-4 animate-fade-in-up" style="animation-delay: 0.2s;">
+                <span class="text-gow-gold">Josue Daniel Castillo Gutiérrez</span>
+            </p>
+            
+            <p class="text-gray-400 mb-8 animate-fade-in-up" style="animation-delay: 0.3s;">
+                Ingeniería en Sistemas | Universidad Mariano Gálvez de Guatemala
+            </p>
+
+            <div class="max-w-3xl mx-auto mb-12 animate-fade-in-up" style="animation-delay: 0.4s;">
+                <blockquote class="quote-block pl-6 py-4 text-left bg-gow-dark/50 rounded-r-lg border-l-4 border-gow-gold">
+                    <p class="text-lg italic text-gray-300 mb-2">
+                        "Cree en ti mismo. Ten fe en tus capacidades. Sin una humilde pero razonable confianza en tus propios poderes no podrás tener éxito ni ser feliz."
+                    </p>
+                    <footer class="text-gow-gold font-cinzel text-sm">— Norman Vincent Peale</footer>
+                </blockquote>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-4 justify-center animate-fade-in-up" style="animation-delay: 0.5s;">
+                <a href="#vision" class="px-8 py-4 bg-gradient-to-r from-gow-orange to-gow-red rounded-lg font-cinzel font-bold text-white fire-glow hover:scale-105 transition-transform">
+                    Comenzar Viaje
+                </a>
+                <a href="#conclusion" class="px-8 py-4 bg-gradient-to-r from-gow-blue to-gow-ice rounded-lg font-cinzel font-bold text-white ice-glow hover:scale-105 transition-transform">
+                    Ver Conclusión
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <svg class="w-6 h-6 text-gow-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Vision Section -->
+    <section id="vision" class="py-20 bg-gradient-to-b from-gow-dark to-gow-blue/20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1">
+                    <div class="section-card p-8 rounded-2xl rune-border">
+                        <h2 class="font-cinzel text-4xl font-bold mb-6 text-gradient-fire">VISIÓN</h2>
+                        <div class="space-y-4 text-gray-300 leading-relaxed">
+                            <p>
+                                Mi visión es convertirme en un <span class="text-gow-gold font-semibold">profesional exitoso</span> dentro del área tecnológica y lograr construir una <span class="text-gow-orange font-semibold">empresa grande dedicada a la creación de computadoras</span>, desarrollando mi propia marca reconocida por la calidad, innovación y confiabilidad de sus productos.
+                            </p>
+                            <p>
+                                Aspiro a que esta empresa no solamente sea reconocida dentro de Guatemala, sino también que pueda expandirse y convertirse en una referencia importante en el ámbito tecnológico.
+                            </p>
+                            <p>
+                                Deseo que mi empresa sea una <span class="text-gow-ice font-semibold">fuente de ayuda para muchas personas guatemaltecas</span>, especialmente para estudiantes, pequeños negocios y personas de escasos recursos que necesitan acceso a tecnología.
+                            </p>
+                        </div>
+                        <div class="mt-6 p-4 bg-gow-dark/50 rounded-lg border-l-4 border-gow-orange">
+                            <p class="text-gow-gold font-cinzel italic text-sm">
+                                "Apunta a la luna. Aunque falles, aterrizarás entre las estrellas." — Norman Vincent Peale
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 md:order-2">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-gradient-to-r from-gow-orange to-gow-red rounded-2xl blur-2xl opacity-30"></div>
+                        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&h=600&fit=crop" alt="Technology Vision" class="relative rounded-2xl shadow-2xl fire-glow w-full">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section id="mision" class="py-20 bg-gradient-to-b from-gow-blue/20 to-gow-dark">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+                    <div class="absolute inset-0 bg-gradient-to-r from-gow-ice to-gow-blue rounded-2xl blur-2xl opacity-30"></div>
+                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&h=600&fit=crop" alt="Mission" class="relative rounded-2xl shadow-2xl ice-glow w-full">
+                </div>
+                <div>
+                    <div class="section-card p-8 rounded-2xl rune-border">
+                        <h2 class="font-cinzel text-4xl font-bold mb-6 text-gradient-ice">MISIÓN</h2>
+                        <div class="space-y-4 text-gray-300 leading-relaxed">
+                            <p>
+                                Soy un estudiante de <span class="text-gow-ice font-semibold">Ingeniería en Sistemas</span> en la Universidad Mariano Gálvez de Guatemala, comprometido con mi formación académica y profesional.
+                            </p>
+                            <p>
+                                Mi misión personal es <span class="text-gow-gold font-semibold">crecer constantemente</span> como persona y profesional, aprendiendo nuevas habilidades tecnológicas, fortaleciendo mis conocimientos y manteniendo siempre una actitud positiva ante los retos de la vida.
+                            </p>
+                            <p>
+                                Deseo aprovechar cada oportunidad de aprendizaje para convertirme en un ingeniero capacitado, responsable y ético, que pueda ofrecer soluciones útiles mediante la tecnología.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Goals Section -->
+    <section id="metas" class="py-20 bg-gradient-to-b from-gow-dark to-gow-blue/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-cinzel text-5xl font-bold mb-4 text-gradient-gold">METAS</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-gow-orange via-gow-gold to-gow-ice mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Short Term Goals -->
+                <div class="section-card p-8 rounded-2xl rune-border fire-glow">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-gow-orange to-gow-red flex items-center justify-center mr-4">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-cinzel text-2xl font-bold text-gradient-fire">Corto Plazo (1-2 años)</h3>
+                    </div>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <span class="text-gow-orange mr-3">▸</span>
+                            <span class="text-gray-300">Aprobar todos los cursos de mi carrera con buenas notas y aprender bastante</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-gow-orange mr-3">▸</span>
+                            <span class="text-gray-300">Crear un pequeño emprendimiento relacionado con computadoras y tecnología</span>
+                        </li>
+                    </ul>
+                    <div class="mt-6 p-4 bg-gow-dark/50 rounded-lg">
+                        <p class="text-gow-gold font-cinzel italic text-sm">
+                            "El éxito consiste en levantarse una vez más de las que se cae." — Norman Vincent Peale
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Long Term Goals -->
+                <div class="section-card p-8 rounded-2xl rune-border ice-glow">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-gow-ice to-gow-blue flex items-center justify-center mr-4">
+                            <svg class="w-6 h-6 text-white" fill="none" s
